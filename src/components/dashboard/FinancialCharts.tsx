@@ -15,40 +15,88 @@ import {
     Legend
 } from 'recharts';
 import { useFinanceStore } from '../../store/useFinanceStore';
+import { formatCurrency } from '../../lib/formatters';
 
 const CATEGORY_COLORS: Record<string, string> = {
-    Food: '#1e293b', // Slate 800
-    Rent: '#0f172a', // Slate 900
-    'UPI/Misc': '#94a3b8', // Slate 400
-    Investment: '#334155', // Slate 700
-    SIP: '#000000', // Black
-    Shopping: '#cbd5e1', // Slate 300
-    Entertainment: '#64748b', // Slate 500
-    Health: '#475569', // Slate 600
-    Transport: '#1e293b', // Slate 800
+    Food: '#1e293b',
+    Rent: '#0f172a',
+    'UPI/Misc': '#94a3b8',
+    Investment: '#334155',
+    SIP: '#000000',
+    Shopping: '#cbd5e1',
+    Entertainment: '#64748b',
+    Health: '#475569',
+    Transport: '#3b82f6',
+};
+
+const parseYearMonth = (dateString: string): { year: number; month: number } | null => {
+    const parts = dateString.split('-');
+    if (parts.length < 2) return null;
+    const year = Number(parts[0]);
+    const month = Number(parts[1]) - 1;
+    if (!Number.isFinite(year) || !Number.isFinite(month)) return null;
+    return { year, month };
 };
 
 export const FinancialCharts = () => {
     const { transactions } = useFinanceStore();
 
-    // Group transactions by month for the Area Chart
+    // Group transactions by year-month for the last 6 months up to the latest activity (or today)
     const areaData = React.useMemo(() => {
-        const last6Months = Array.from({ length: 6 }, (_, i) => {
-            const d = new Date();
-            d.setMonth(d.getMonth() - (5 - i));
-            return d.toLocaleString('default', { month: 'short' });
+        const now = new Date();
+        let anchorYear = now.getFullYear();
+        let anchorMonth = now.getMonth();
+
+        for (const t of transactions) {
+            const ym = parseYearMonth(t.date);
+            if (!ym) continue;
+            if (ym.year > anchorYear || (ym.year === anchorYear && ym.month > anchorMonth)) {
+                anchorYear = ym.year;
+                anchorMonth = ym.month;
+            }
+        }
+
+        // If all demo transactions are older than the current window, anchor to the latest transaction month
+        const hasTxnInCurrentWindow = transactions.some((t) => {
+            const ym = parseYearMonth(t.date);
+            if (!ym) return false;
+            const diff = (now.getFullYear() - ym.year) * 12 + (now.getMonth() - ym.month);
+            return diff >= 0 && diff < 6;
         });
 
-        return last6Months.map(month => {
-            const monthlyTxns = transactions.filter(t => {
-                const d = new Date(t.date);
-                return d.toLocaleString('default', { month: 'short' }) === month;
+        if (!hasTxnInCurrentWindow && transactions.length > 0) {
+            let latest = { year: 0, month: 0 };
+            for (const t of transactions) {
+                const ym = parseYearMonth(t.date);
+                if (ym && (ym.year > latest.year || (ym.year === latest.year && ym.month > latest.month))) {
+                    latest = ym;
+                }
+            }
+            if (latest.year > 0) {
+                anchorYear = latest.year;
+                anchorMonth = latest.month;
+            }
+        }
+
+        const last6Months = Array.from({ length: 6 }, (_, i) => {
+            const d = new Date(anchorYear, anchorMonth - (5 - i), 1);
+            return {
+                year: d.getFullYear(),
+                month: d.getMonth(),
+                label: d.toLocaleString('default', { month: 'short' }),
+            };
+        });
+
+        return last6Months.map(({ year, month, label }) => {
+            const monthlyTxns = transactions.filter((t) => {
+                const ym = parseYearMonth(t.date);
+                return ym !== null && ym.year === year && ym.month === month;
             });
 
             return {
-                name: month,
-                income: monthlyTxns.filter(t => t.type === 'CREDIT').reduce((acc, t) => acc + t.amount, 0),
-                spend: monthlyTxns.filter(t => t.type === 'DEBIT').reduce((acc, t) => acc + t.amount, 0)
+                name: label,
+                income: monthlyTxns.filter((t) => t.type === 'CREDIT').reduce((acc, t) => acc + t.amount, 0),
+                spend: monthlyTxns.filter((t) => t.type === 'DEBIT').reduce((acc, t) => acc + t.amount, 0),
             };
         });
     }, [transactions]);
@@ -56,7 +104,7 @@ export const FinancialCharts = () => {
     // Calculate categorical spending for Pie Chart
     const pieData = React.useMemo(() => {
         const spendingByCategory = transactions
-            .filter(t => t.type === 'DEBIT')
+            .filter((t) => t.type === 'DEBIT')
             .reduce((acc, t) => {
                 acc[t.category] = (acc[t.category] || 0) + t.amount;
                 return acc;
@@ -69,7 +117,7 @@ export const FinancialCharts = () => {
 
     if (transactions.length === 0) {
         return (
-            <div className="mt-8 p-6 rounded-2xl border border-dashed border-slate-700 text-center text-slate-500">
+            <div className="mt-8 p-6 rounded-2xl border border-dashed border-slate-300 text-center text-slate-500 bg-white/50">
                 <p>Add transactions to visualize your financial data.</p>
             </div>
         );
@@ -100,6 +148,7 @@ export const FinancialCharts = () => {
                             <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                             <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(val) => `₹${val / 1000}k`} />
                             <Tooltip
+                                formatter={(value: number) => formatCurrency(value)}
                                 contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', color: '#0f172a', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
                                 itemStyle={{ color: '#0f172a' }}
                             />
@@ -132,6 +181,7 @@ export const FinancialCharts = () => {
                                 ))}
                             </Pie>
                             <Tooltip
+                                formatter={(value: number) => formatCurrency(value)}
                                 contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '12px' }}
                                 itemStyle={{ color: '#fff' }}
                             />
@@ -141,8 +191,8 @@ export const FinancialCharts = () => {
                 <div className="mt-4 grid grid-cols-2 gap-2">
                     {pieData.map((item) => (
                         <div key={item.name} className="flex items-center gap-2">
-                            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[item.name] || '#6366F1' }} />
-                            <span className="text-xs text-slate-400 truncate">{item.name}</span>
+                            <div className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: CATEGORY_COLORS[item.name] || '#6366F1' }} />
+                            <span className="text-xs text-slate-600 truncate">{item.name}</span>
                         </div>
                     ))}
                 </div>
@@ -158,6 +208,7 @@ export const FinancialCharts = () => {
                             <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                             <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(val) => `₹${val / 1000}k`} />
                             <Tooltip
+                                formatter={(value: number) => formatCurrency(value)}
                                 contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', color: '#0f172a', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
                                 cursor={{ fill: 'rgba(0, 0, 0, 0.05)' }}
                             />
@@ -178,14 +229,15 @@ export const FinancialCharts = () => {
                         <BarChart data={[
                             {
                                 name: 'Average',
-                                avgIncome: areaData.reduce((acc, curr) => acc + curr.income, 0) / 6,
-                                avgExpense: areaData.reduce((acc, curr) => acc + curr.spend, 0) / 6
+                                avgIncome: Math.round(areaData.reduce((acc, curr) => acc + curr.income, 0) / 6),
+                                avgExpense: Math.round(areaData.reduce((acc, curr) => acc + curr.spend, 0) / 6),
                             }
                         ]}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                             <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                             <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(val) => `₹${val / 1000}k`} />
                             <Tooltip
+                                formatter={(value: number) => formatCurrency(value)}
                                 contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', color: '#0f172a', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
                                 cursor={{ fill: 'rgba(0, 0, 0, 0.05)' }}
                             />

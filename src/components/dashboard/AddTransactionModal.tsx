@@ -29,12 +29,17 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ isOpen
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
+        const parsedAmount = parseFloat(formData.amount);
+        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+            return;
+        }
+
         const newTransaction: Transaction = {
-            id: Date.now().toString(),
-            amount: parseFloat(formData.amount),
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            amount: parsedAmount,
             category: formData.category,
             type: formData.type,
-            name: formData.name || formData.category,
+            name: formData.name.trim() || formData.category,
             date: formData.date,
             referenceNo: formData.referenceNo || `UPI/${Date.now()}`
         };
@@ -87,6 +92,8 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ isOpen
                             <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Amount (₹)</label>
                             <input
                                 type="number"
+                                min="1"
+                                step="any"
                                 required
                                 value={formData.amount}
                                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}

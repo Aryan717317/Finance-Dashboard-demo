@@ -1,1 +1,302 @@
-[]
+[
+  {
+    "id": "txn-dec-1",
+    "date": "2026-12-01",
+    "name": "TechCorp India Salary",
+    "category": "Salary",
+    "amount": 125000,
+    "type": "CREDIT",
+    "referenceNo": "NEFT/6342019821",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-dec-2",
+    "date": "2026-12-02",
+    "name": "Monthly Apartment Rent",
+    "category": "Rent",
+    "amount": 25000,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6343091124",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-dec-3",
+    "date": "2026-12-05",
+    "name": "Nifty 50 Index SIP",
+    "category": "SIP",
+    "amount": 10000,
+    "type": "DEBIT",
+    "referenceNo": "ACH/6345102941",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-dec-4",
+    "date": "2026-12-06",
+    "name": "PPF & ELSS Top-up",
+    "category": "Investment",
+    "amount": 15000,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6346221048",
+    "bank": "ICICI XX1094"
+  },
+  {
+    "id": "txn-dec-5",
+    "date": "2026-12-08",
+    "name": "Swiggy & Blinkit Groceries",
+    "category": "Food",
+    "amount": 5300,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6348109482",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-dec-6",
+    "date": "2026-12-10",
+    "name": "Weekend Dining - Truffles",
+    "category": "Food",
+    "amount": 3200,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6350482910",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-dec-7",
+    "date": "2026-12-12",
+    "name": "Uber & Metro Recharge",
+    "category": "UPI/Misc",
+    "amount": 3200,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6352901844",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-nov-1",
+    "date": "2026-11-01",
+    "name": "TechCorp India Salary",
+    "category": "Salary",
+    "amount": 125000,
+    "type": "CREDIT",
+    "referenceNo": "NEFT/6312019821",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-nov-2",
+    "date": "2026-11-03",
+    "name": "Monthly Apartment Rent",
+    "category": "Rent",
+    "amount": 25000,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6314091124",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-nov-3",
+    "date": "2026-11-05",
+    "name": "Nifty 50 Index SIP",
+    "category": "SIP",
+    "amount": 10000,
+    "type": "DEBIT",
+    "referenceNo": "ACH/6316102941",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-nov-4",
+    "date": "2026-11-12",
+    "name": "Diwali Shopping - Myntra",
+    "category": "Shopping",
+    "amount": 11500,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6323192837",
+    "bank": "ICICI XX1094"
+  },
+  {
+    "id": "txn-nov-5",
+    "date": "2026-11-19",
+    "name": "Zomato & Cafe Coffee Day",
+    "category": "Food",
+    "amount": 7800,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6330182931",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-oct-1",
+    "date": "2026-10-01",
+    "name": "TechCorp India Salary",
+    "category": "Salary",
+    "amount": 125000,
+    "type": "CREDIT",
+    "referenceNo": "NEFT/6282019821",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-oct-2",
+    "date": "2026-10-03",
+    "name": "Monthly Apartment Rent",
+    "category": "Rent",
+    "amount": 25000,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6284091124",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-oct-3",
+    "date": "2026-10-07",
+    "name": "Nifty 50 Index SIP",
+    "category": "SIP",
+    "amount": 10000,
+    "type": "DEBIT",
+    "referenceNo": "ACH/6288102941",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-oct-4",
+    "date": "2026-10-18",
+    "name": "Apollo Pharmacy & Health Checkup",
+    "category": "Health",
+    "amount": 4500,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6299102938",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-oct-5",
+    "date": "2026-10-25",
+    "name": "Dining & Groceries",
+    "category": "Food",
+    "amount": 9200,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6306192831",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-sep-1",
+    "date": "2026-09-01",
+    "name": "TechCorp India Salary",
+    "category": "Salary",
+    "amount": 118000,
+    "type": "CREDIT",
+    "referenceNo": "NEFT/6251019821",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-sep-2",
+    "date": "2026-09-02",
+    "name": "Monthly Apartment Rent",
+    "category": "Rent",
+    "amount": 25000,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6252091124",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-sep-3",
+    "date": "2026-09-05",
+    "name": "Nifty 50 Index SIP",
+    "category": "SIP",
+    "amount": 10000,
+    "type": "DEBIT",
+    "referenceNo": "ACH/6255102941",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-sep-4",
+    "date": "2026-09-14",
+    "name": "PVR & Spotify Subscription",
+    "category": "Entertainment",
+    "amount": 2800,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6264102931",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-sep-5",
+    "date": "2026-09-21",
+    "name": "Swiggy & Groceries",
+    "category": "Food",
+    "amount": 8100,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6271192831",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-aug-1",
+    "date": "2026-08-01",
+    "name": "TechCorp India Salary",
+    "category": "Salary",
+    "amount": 118000,
+    "type": "CREDIT",
+    "referenceNo": "NEFT/6220019821",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-aug-2",
+    "date": "2026-08-03",
+    "name": "Monthly Apartment Rent",
+    "category": "Rent",
+    "amount": 25000,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6222091124",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-aug-3",
+    "date": "2026-08-05",
+    "name": "Nifty 50 Index SIP",
+    "category": "SIP",
+    "amount": 10000,
+    "type": "DEBIT",
+    "referenceNo": "ACH/6224102941",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-aug-4",
+    "date": "2026-08-15",
+    "name": "IndiGo Flight Booking",
+    "category": "Transport",
+    "amount": 9400,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6234102931",
+    "bank": "ICICI XX1094"
+  },
+  {
+    "id": "txn-jul-1",
+    "date": "2026-07-01",
+    "name": "TechCorp India Salary",
+    "category": "Salary",
+    "amount": 118000,
+    "type": "CREDIT",
+    "referenceNo": "NEFT/6189019821",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-jul-2",
+    "date": "2026-07-03",
+    "name": "Monthly Apartment Rent",
+    "category": "Rent",
+    "amount": 25000,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6191091124",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-jul-3",
+    "date": "2026-07-10",
+    "name": "Nifty 50 Index SIP",
+    "category": "SIP",
+    "amount": 10000,
+    "type": "DEBIT",
+    "referenceNo": "ACH/6198102941",
+    "bank": "HDFC XX4821"
+  },
+  {
+    "id": "txn-jul-4",
+    "date": "2026-07-18",
+    "name": "Food & Dining Out",
+    "category": "Food",
+    "amount": 7400,
+    "type": "DEBIT",
+    "referenceNo": "UPI/6206102931",
+    "bank": "HDFC XX4821"
+  }
+]
